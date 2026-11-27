@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خطط الدروس — السنة الثانية ابتدائي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6fb;
+    --ink:#172033;
+    --muted:#64748b;
+    --line:#e6e9f2;
+    --shadow:0 18px 40px -22px rgba(15,23,42,.45);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:'Cairo',system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    line-height:1.95;
+    background:
+      radial-gradient(1100px 520px at 100% -8%, #dbeafe 0%, transparent 58%),
+      radial-gradient(900px 480px at 0% 2%, #fef3c7 0%, transparent 55%),
+      var(--bg);
+    background-attachment:fixed;
+  }
+  .num{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700}
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    padding:56px 24px 88px;
+    text-align:center;
+    color:#fff;
+    background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 45%,#0f766e 100%);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;inset:0;
+    background:
+      radial-gradient(500px 220px at 15% 0%, rgba(255,255,255,.18), transparent 70%),
+      radial-gradient(600px 260px at 85% 100%, rgba(255,255,255,.12), transparent 70%);
+    pointer-events:none;
+  }
+  .hero h1{
+    font-family:'Amiri',serif;
+    font-size:clamp(30px,5vw,52px);
+    margin:0 0 10px;
+    letter-spacing:.5px;
+    position:relative;z-index:1;
+  }
+  .hero p{
+    margin:0 auto;
+    max-width:720px;
+    font-size:clamp(14px,2vw,18px);
+    color:#dbeafe;
+    position:relative;z-index:1;
+  }
+  .hero-chips{
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+    margin-top:22px;position:relative;z-index:1;
+  }
+  .hero-chips span{
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.25);
+    padding:6px 16px;border-radius:999px;
+    font-size:13px;font-weight:600;
+    backdrop-filter:blur(4px);
+  }
+
+  /* ============ NAV ============ */
+  .toc{
+    max-width:1100px;
+    margin:-46px auto 0;
+    padding:0 18px;
+    position:relative;z-index:2;
+  }
+  .toc-inner{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:14px;
+    background:#fff;
+    padding:16px;
+    border-radius:22px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--line);
+  }
+  .toc a{
+    text-decoration:none;
+    color:var(--ink);
+    display:flex;align-items:center;gap:12px;
+    padding:12px 16px;
+    border-radius:14px;
+    background:#f8fafc;
+    border:1px solid transparent;
+    transition:.25s;
+    font-weight:700;font-size:14px;
+  }
+  .toc a:hover{transform:translateY(-3px);box-shadow:0 12px 24px -14px rgba(15,23,42,.5)}
+  .toc a .ic{font-size:22px}
+  .toc a small{display:block;font-weight:600;color:var(--muted);font-size:11.5px}
+  .toc a.t1{border-color:#a7f3d0;background:#ecfdf5}
+  .toc a.t2{border-color:#bfdbfe;background:#eff6ff}
+  .toc a.t3{border-color:#e9d5ff;background:#faf5ff}
+
+  /* ============ LAYOUT ============ */
+  main{max-width:1100px;margin:0 auto;padding:44px 18px 80px;display:flex;flex-direction:column;gap:54px}
+
+  /* ============ LESSON ============ */
+  .lesson{
+    --c:#0f766e; --soft:#ecfdf5; --ring:#99f6e4;
+    background:#fff;
+    border-radius:26px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--line);
+    overflow:hidden;
+  }
+  .lesson--ar{--c:#0f766e;--soft:#ecfdf5;--ring:#99f6e4}
+  .lesson--math{--c:#1d4ed8;--soft:#eff6ff;--ring:#bfdbfe}
+  .lesson--art{--c:#9333ea;--soft:#faf5ff;--ring:#e9d5ff}
+
+  .lesson-head{
+    display:flex;align-items:center;gap:18px;
+    padding:24px 26px;
+    color:#fff;
+    background:linear-gradient(120deg,var(--c),color-mix(in srgb,var(--c) 62%, #0f172a));
+  }
+  .lesson-num{
+    flex:0 0 auto;
+    width:60px;height:60px;border-radius:18px;
+    display:grid;place-items:center;
+    font-size:24px;font-weight:800;
+    background:rgba(255,255,255,.18);
+    border:1.5px solid rgba(255,255,255,.35);
+  }
+  .lesson-head .subject{
+    display:inline-block;
+    font-size:11.5px;font-weight:700;
+    background:rgba(255,255,255,.2);
+    border-radius:999px;padding:2px 12px;
+    margin-bottom:4px;
+  }
+  .lesson-head h2{margin:0;font-size:clamp(17px,2.4vw,23px);font-weight:800;line-height:1.6}
+  .lesson-head .sub{font-size:13px;color:rgba(255,255,255,.82);font-weight:600}
+
+  .lesson-body{padding:26px}
+
+  /* meta */
+  .meta-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:12px;
+    margin-bottom:26px;
+  }
+  .meta{
+    background:var(--soft);
+    border:1px solid var(--ring);
+    border-radius:14px;
+    padding:11px 15px;
+  }
+  .meta .k{display:block;font-size:11.5px;font-weight:700;color:var(--c);opacity:.85;margin-bottom:2px}
+  .meta .v{font-size:14px;font-weight:700;color:var(--ink)}
+
+  /* block */
+  .block{margin-bottom:28px}
+  .block:last-child{margin-bottom:0}
+  .block > h3{
+    display:flex;align-items:center;gap:10px;
+    font-size:16.5px;font-weight:800;
+    margin:0 0 14px;
+    padding-bottom:10px;
+    border-bottom:2px dashed var(--line);
+    color:var(--c);
+  }
+  .block > h3::after{
+    content:"";
+    flex:1;height:1px;
+  }
+
+  /* goals */
+  ul.goals{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  ul.goals li{
+    position:relative;
+    padding:12px 46px 12px 16px;
+    background:#f8fafc;
+    border:1px solid var(--line);
+    border-radius:12px;
+    font-size:14.5px;
+  }
+  ul.goals li::before{
+    content:"✔";
+    position:absolute;inset-inline-start:14px;top:12px;
+    color:var(--c);font-weight:800;
+  }
+
+  /* pills */
+  .pills{display:flex;flex-wrap:wrap;gap:9px}
+  .pills span{
+    background:var(--soft);
+    border:1px solid var(--ring);
+    color:color-mix(in srgb,var(--c) 80%, #000);
+    border-radius:999px;
+    padding:6px 15px;
+    font-size:13px;font-weight:700;
+  }
+
+  /* timeline */
+  .timeline{position:relative;padding-inline-start:38px;display:flex;flex-direction:column;gap:16px}
+  .timeline::before{
+    content:"";
+    position:absolute;
+    inset-block:14px;inset-inline-start:14px;
+    width:3px;border-radius:3px;
+    background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 15%,#fff));
+  }
+  .stage{
+    position:relative;
+    background:#fbfcfe;
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:16px 18px;
+    transition:.25s;
+  }
+  .stage:hover{border-color:var(--ring);box-shadow:0 14px 28px -22px rgba(15,23,42,.7)}
+  .stage::before{
+    content:"";
+    position:absolute;
+    inset-inline-start:-31px;top:22px;
+    width:14px;height:14px;border-radius:50%;
+    background:#fff;
+    border:3px solid var(--c);
+  }
+  .stage-head{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+    margin-bottom:10px;
+  }
+  .stage-head h4{margin:0;font-size:15.5px;font-weight:800}
+  .dur{
+    background:var(--c);color:#fff;
+    font-size:11.5px;font-weight:800;
+    padding:2px 11px;border-radius:999px;
+    white-space:nowrap;
+  }
+  .tag{
+    font-size:11px;font-weight:700;
+    padding:2px 11px;border-radius:999px;
+    background:#f1f5f9;color:#475569;border:1px solid #e2e8f0;
+  }
+  .tag--d{background:#fef3c7;color:#92400e;border-color:#fde68a}
+  .tag--f{background:#dbeafe;color:#1e40af;border-color:#bfdbfe}
+  .tag--s{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+
+  .stage ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .stage ul li{
+    position:relative;
+    padding-inline-start:20px;
+    font-size:14px;
+    color:#334155;
+  }
+  .stage ul li::before{
+    content:"";
+    position:absolute;inset-inline-start:4px;top:12px;
+    width:7px;height:7px;border-radius:50%;
+    background:color-mix(in srgb,var(--c) 55%, #fff);
+  }
+  .stage ul ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}
+  .stage ul ul li::before{
+    width:5px;height:5px;border-radius:1px;top:13px;
+    background:color-mix(in srgb,var(--c) 30%, #fff);
+  }
+  .stage .note{
+    margin-top:10px;
+    font-size:13px;
+    background:#fff;
+    border-inline-start:3px solid var(--c);
+    border-radius:0 10px 10px 0;
+    padding:8px 12px;
+    color:#475569;
+  }
+  .stage .note b{color:var(--c)}
+
+  /* two-column cards */
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .card{
+    background:#fbfcfe;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:18px;
+  }
+  .card h3{
+    margin:0 0 12px;font-size:15.5px;font-weight:800;color:var(--c);
+    display:flex;align-items:center;gap:8px;
+  }
+  .card ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .card ul li{
+    position:relative;padding-inline-start:20px;
+    font-size:14px;color:#334155;
+  }
+  .card ul li::before{
+    content:"";
+    position:absolute;inset-inline-start:4px;top:11px;
+    width:7px;height:7px;border-radius:50%;
+    background:var(--c);opacity:.55;
+  }
+  .card--accent{
+    background:linear-gradient(160deg,#fffbeb,#fff7ed);
+    border-color:#fde68a;
+  }
+  .card--accent h3{color:#b45309}
+  .card--accent ul li::before{background:#f59e0b;opacity:1}
+  .card--accent ul li b{color:#92400e}
+
+  /* board plan */
+  .board{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:12px;
+    background:#0f172a;
+    padding:14px;
+    border-radius:18px;
+  }
+  .board-col{
+    background:#f8fafc;
+    border-radius:12px;
+    padding:13px 15px;
+  }
+  .board-col h5{
+    margin:0 0 7px;font-size:12.5px;font-weight:800;
+    color:#fff;background:var(--c);
+    display:inline-block;padding:2px 12px;border-radius:999px;
+  }
+  .board-col p{margin:0;font-size:13.5px;color:#334155}
+
+  /* footer */
+  footer{
+    text-align:center;
+    padding:34px 18px 50px;
+    color:var(--muted);
+    font-size:13px;
+  }
+  footer b{color:var(--ink)}
+
+  @media (max-width:640px){
+    .lesson-body{padding:18px}
+    .lesson-head{padding:18px}
+    .lesson-num{width:48px;height:48px;font-size:19px;border-radius:14px}
+    .timeline{padding-inline-start:30px}
+    .timeline::before{inset-inline-start:10px}
+    .stage::before{inset-inline-start:-25px}
+  }
+
+  @media print{
+    body{background:#fff}
+    .hero{padding:24px;background:#0f172a !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .toc{display:none}
+    main{padding:16px;gap:24px}
+    .lesson{break-inside:avoid;box-shadow:none}
+    .stage:hover{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>خطط الدروس</h1>
+  <p>السنة الثانية ابتدائي — المقطع التعلمي 03: الحي والقرية</p>
+  <div class="hero-chips">
+    <span>📖 فهم المكتوب — حرف النون</span>
+    <span>🔢 رياضيات — الجمع دون احتفاظ</span>
+    <span>🎨 تربية تشكيلية — منظر شتوي</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-inner">
+    <a href="#ar" class="t1"><span class="ic">📖</span><span>اللغة العربية<small>تثبيت حرف النون</small></span></a>
+    <a href="#math" class="t2"><span class="ic">🔢</span><span>الرياضيات<small>الجمع دون احتفاظ</small></span></a>
+    <a href="#art" class="t3"><span class="ic">🎨</span><span>التربية التشكيلية<small>منظر شتوي</small></span></a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ===================== LESSON 1 ===================== -->
+  <section class="lesson lesson--ar" id="ar">
+    <div class="lesson-head">
+      <div class="lesson-num">01</div>
+      <div>
+        <span class="subject">اللغة العربية</span>
+        <h2>تثبيت حرف النون (ن) + نص: من خيرات الريف</h2>
+        <span class="sub">الميدان: فهم المكتوب — نشاط: تثبيت + قراءة</span>
+      </div>
+    </div>
+
+    <div class="lesson-body">
+
+      <div class="meta-grid">
+        <div class="meta"><span class="k">المستوى</span><span class="v">السنة الثانية ابتدائي</span></div>
+        <div class="meta"><span class="k">المقطع التعلمي</span><span class="v">المقطع 03: الحي والقرية</span></div>
+        <div class="meta"><span class="k">الميدان</span><span class="v">فهم المكتوب</span></div>
+        <div class="meta"><span class="k">النشاط</span><span class="v">تثبيت حرف النون + قراءة</span></div>
+        <div class="meta"><span class="k">الموضوع</span><span class="v">تثبيت حرف النون (ن) + نص: من خيرات الريف</span></div>
+        <div class="meta"><span class="k">المدة الزمنية</span><span class="v">60 دقيقة (ساعة واحدة)</span></div>
+      </div>
+
+      <div class="block">
+        <h3>🎯 الأهداف التعلمية</h3>
+        <ul class="goals">
+          <li>أن يقرأ المتعلم النص قراءة سليمة ومعبرة محترما علامات الوقف.</li>
+          <li>أن يفهم المعنى الإجمالي للنص ويثري رصيده اللغوي.</li>
+          <li>أن يميز حرف النون صوتيا وخطيا بمختلف حركاته ومواضعه في الكلمة.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h3>🧰 الوسائل البيداغوجية</h3>
+        <div class="pills">
+          <span>كتاب التلميذ</span>
+          <span>السبورة</span>
+          <span>الألواح</span>
+          <span>بطاقات ملونة</span>
+          <span>صندوق المفاجآت (مجسمات أو صور فواكه)</span>
+          <span>أعواد المثلجات</span>
+          <span>ورقة عمل تقييمية</span>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>🧭 مراحل الدرس</h3>
+        <div class="timeline">
+
+          <article class="stage">
+            <div class="stage-head">
+              <span class="dur">5 د</span>
+              <h4>مرحلة الانطلاق</h4>
+              <span class="tag tag--d">تشخيصي</span>
+            </div>
+            <ul>
+              <li>يحضر الأستاذ صندوقا مغلقا يحتوي على صور أو مجسمات لخيرات الريف (تين، رمان، عنب، زيتون، لبن).</li>
+              <li>يسأل الأستاذ: من أين نحصل على هذه الخيرات اللذيذة؟ ماذا يجمع بين أسماء هذه الثمار (تين، رمان، زيتون، لبن)؟</li>
+              <li>يستدرج المتعلمين لاكتشاف عنوان النص (من خيرات الريف) والحرف المقصود بالتثبيت (حرف النون).</li>
+            </ul>
+            <div class="note"><b>استراتيجية:</b> صندوق المفاجآت + العصف الذهني (لإثارة الفضول وربط الدرس بالواقع). <b>التقويم:</b> التأكد من التهيئة النفسية واستحضار المكتسبات القبلية.</div>
+          </article>
+
+          <article class="stage">
+            <div class="stage-head">
+              <span class="dur">30 د</span>
+              <h4>مرحلة بناء التعلمات: القراءة</h4>
+              <span class="tag tag--f">تكويني</span>
+            </div>
+            <ul>
+              <li><b>أ. الملاحظة والتوقع (3 د):</b> مطالبة التلاميذ بملاحظة الصورة المصاحبة للنص وتوقع أحداثه.</li>
+              <li><b>ب. القراءة النموذجية (4 د):</b> يقرأ الأستاذ النص قراءة جهرية معبرة، مراعيا مخارج الحروف، النبر، التنغيم، وعلامات الوقف، بينما يتابع التلاميذ بأصابعهم.</li>
+              <li><b>ج. القراءة الفردية (13 د):</b> يتداول التلاميذ على قراءة فقرات النص (البدء بالمتمكنين لضمان المحاكاة السليمة، ثم المتوسطين فالمتعثرين مع المعالجة الآنية للأخطاء).</li>
+              <li><b>د. الفهم وشرح المفردات (10 د):</b>
+                <ul>
+                  <li>طرح أسئلة فهم: من زار الريف؟ ما هي الأشجار الموجودة في البستان؟ كيف نشكر الله على هذه النعم؟</li>
+                  <li>شرح كلمتين مفتاحيتين وتوظيفهما في جمل مفيدة.</li>
+                </ul>
+              </li>
+            </ul>
+            <div class="note"><b>استراتيجية:</b> أعواد المثلجات (لاختيار القراء عشوائيا وضمان انتباه الجميع) + شارك – زاوج – فكر (للإجابة عن أسئلة الفهم وتبادل الأفكار بين الثنائيات). <b>التقويم:</b> جودة الأداء القرائي، سلامة النطق واحترام علامات الوقف، فهم المقروء.</div>
+          </article>
+
+          <article class="stage">
+            <div class="stage-head">
+              <span class="dur">15 د</span>
+              <h4>مرحلة التثبيت: حرف النون</h4>
+              <span class="tag tag--f">تكويني</span>
+            </div>
+            <ul>
+              <li><b>أ. الاستخراج والعزل (4 د):</b> استخراج كلمات من النص تتضمن حرف النون (بستان، رمان، تين، عنب، ناضجة، جنان) وكتابتها على السبورة بلون مغاير.</li>
+              <li><b>ب. الوعي الصوتي والتقطيع (6 د):</b>
+                <ul>
+                  <li>تحديد موقع الحرف (أول، وسط، آخر الكلمة).</li>
+                  <li>نطق الحرف بالحركات القصيرة (الفتحة، الضمة، الكسرة)، والطويلة (المد بالألف، الواو، الياء)، والسكون، والتنوين.</li>
+                  <li>التقطيع الصوتي بالتصفيق لكلمتين (مثل: بس – تا – ن).</li>
+                </ul>
+              </li>
+              <li><b>ج. التطبيق على الألواح (5 د):</b> إملاء سريع لمقاطع صوتية ثم كلمات تحتوي على حرف النون، مع رفع الألواح والتصحيح الجماعي الفوري.</li>
+            </ul>
+            <div class="note"><b>استراتيجية:</b> شجرة الحرف / صيد الكلمات (يصطاد التلميذ بطاقة كلمة من السلة، يقرؤها، ويصنفها على السبورة حسب موقع حرف النون). <b>التقويم:</b> التمييز السمعي والبصري لحرف النون، الكتابة الصحيحة للحرف على اللوحة.</div>
+          </article>
+
+          <article class="stage">
+            <div class="stage-head">
+              <span class="dur">10 د</span>
+              <h4>مرحلة الاستثمار</h4>
+              <span class="tag tag--s">تحصيلي</span>
+            </div>
+            <ul>
+              <li>توزيع ورقة عمل فردية (أو إنجاز التمرين في دفتر الأنشطة) تتضمن نشاطين متدرجين:
+                <ul>
+                  <li>أكمل الكلمات بالشكل المناسب لحرف النون.</li>
+                  <li>رتب المقاطع التالية لتكوين كلمتين من خيرات الريف.</li>
+                </ul>
+              </li>
+              <li>يراقب الأستاذ العمل الفردي ويدعم المتعثرين.</li>
+              <li>التصحيح الجماعي على السبورة، ثم التصحيح الفردي.</li>
+            </ul>
+            <div class="note"><b>استراتيجية:</b> إشارة المرور (يرفع التلميذ البطاقة الخضراء إذا أتم العمل وفهمه، الصفراء إذا احتاج مساعدة، والحمراء إذا واجه صعوبة). <b>التقويم:</b> قياس مدى تحقق الأهداف التعلمية وتثبيت الحرف.</div>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>🖍️ مخطط تنظيم السبورة</h3>
+        <div class="board">
+          <div class="board-col">
+            <h5>اليمين</h5>
+            <p>التاريخ، المقطع، النشاط، العنوان (من خيرات الريف).</p>
+          </div>
+          <div class="board-col">
+            <h5>الوسط</h5>
+            <p>جدول شرح المفردات + الكلمات المستخرجة من النص لتثبيت حرف النون (مكتوبة بلون مغاير، مع تجريده بمختلف حركاته ومواضعه).</p>
+          </div>
+          <div class="board-col">
+            <h5>اليسار</h5>
+            <p>مخصص للتصحيح الجماعي، التقطيع الصوتي، وكتابة نموذج التمرين الختامي.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>✨ لمسات احترافية تبهر لجنة الترسيم</h3>
+        <div class="card card--accent">
+          <ul>
+            <li><b>إدارة الوقت الصارمة:</b> الالتزام بتوقيت كل مرحلة بدقة؛ فاللجنة تركز كثيرا على عدم طغيان القراءة على وقت التثبيت أو العكس.</li>
+            <li><b>البيداغوجيا الفارقية:</b> عند توزيع ورقة العمل الختامية، جهز سؤالا إضافيا بسيطا (تحدي الأبطال: كوّن جملة فيها كلمة بحرف النون) للتلاميذ السريعين حتى لا يبقوا دون عمل، وتفرغ خلال تلك الدقائق لمرافقة المتعثرين.</li>
+            <li><b>التحفيز الإيجابي المستمر:</b> استخدم عبارات تشجيعية نوعية تصف الجهد لا الشخص (مثل: "أحسنت في الوقوف عند النقطة"، "نطقك لحرف النون واضح جدا")، واعتمد التصفيق الإيقاعي الخفيف لتنشيط القسم.</li>
+            <li><b>توظيف القيم:</b> اربط نهاية القراءة بقيمة أخلاقية ملموسة (تقدير تعب الفلاح، عدم تبذير الفواكه والخضر، وحمد الله على نعمه).</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== LESSON 2 ===================== -->
+  <section class="lesson lesson--math" id="math">
+    <div class="lesson-head">
+      <div class="lesson-num">02</div>
+      <div>
+        <span class="subject">الرياضيات</span>
+        <h2>الجمع دون احتفاظ</h2>
+        <span class="sub">الميدان: الأعداد والحساب</span>
+      </div>
+    </div>
+
+    <div class="lesson-body">
+
+      <div class="meta-grid">
+        <div class="meta"><span class="k">المستوى</span><span class="v">السنة الثانية ابتدائي</span></div>
+        <div class="meta"><span class="k">المقطع التعلمي</span><span class="v">المقطع 03</span></div>
+        <div class="meta"><span class="k">المادة / الميدان</span><span class="v">رياضيات / الأعداد والحساب</span></div>
+        <div class="meta"><span class="k">الموضوع</span><span class="v">الجمع دون احتفاظ</span></div>
+        <div class="meta"><span class="k">المدة الزمنية</span><span class="v">60 دقيقة (ساعة واحدة)</span></div>
+        <div class="meta"><span class="k">الهدف التعلمي</span><span class="v">يكتشف ويستعمل آلية الجمع العمودي لحساب مجموع عددين أو ثلاثة أعداد بحيث لا يتعدى الحاصل <span class="num">100</span>.</span></div>
+      </div>
+
+      <div class="block">
+        <h3>🧰 الوسائل البيداغوجية</h3>
+        <div class="pills">
+          <span>كتاب التلميذ</span>
+          <span>السبورة</span>
+          <span>الألواح</span>
+          <span>أعمدة العشرات ومربعات الوحدات (مغناطيسية وورقية)</span>
+          <span>جدول المراتب المغلف بالبلاستيك</span>
+          <span>قطع نقدية رمزية (لعب الأدوار)</span>
+          <span>بطاقات إشارة المرور</span>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>🧭 مراحل الدرس</h3>
+        <div class="timeline">
+
+          <article class="stage">
+            <div class="stage-head">
+              <span class="dur">5 د</span>
+              <h4>وضعية الانطلاق</h4>
+              <span class="tag tag--d">تشخيصي</span>
+            </div>
+            <ul>
+              <li>يكتب الأستاذ على السبورة عمليات تفكيك أعداد ويطلب من المتعلمين إكمالها على الألواح:
+                <ul>
+                  <li><span class="num">86 = 80 + .....</span></li>
+                  <li><span class="num">45 = ..... + 5</span></li>
+                  <li><span class="num">97 = ..... + .....</span></li>
+                </ul>
+              </li>
+              <li>ترفع الألواح عند الإشارة، ويتم التصحيح الجماعي السريع مع التذكير برقم الوحدات ورقم العشرات في كل عدد.</li>
+            </ul>
+            <div class="note"><b>استراتيجية:</b> الألواح السريعة (ارفع لوحتك) لضمان مشاركة جميع المتعلمين وتنشيط الحساب الذهني. <b>التقويم:</b> يكمل التفكيك بدقة ويميز بين الوحدات والعشرات.</div>
+          </article>
+
+          <article class="stage">
+            <div class="stage-head">
+              <span class="dur">30 د</span>
+              <h4>مرحلة بناء التعلمات: أكتشف</h4>
+              <span class="tag tag--f">تكويني</span>
+            </div>
+            <ul>
+              <li><b>أ. النشاط الأول: جمع عددين (15 د)</b>
+                <ul>
+                  <li>عرض الوضعية: دخل خالد إلى البقال واشترى 5 بيضات بـ <span class="num">65</span> دينار وخبزتين بسعر <span class="num">20</span> دينار. كم سيدفع خالد للبقال؟</li>
+                  <li>قراءة الوضعية من طرف الأستاذ ثم بعض المتعلمين واستخراج المعطيات والمطلوب.</li>
+                  <li>تمثيل ثمن البيض (<span class="num">65</span>) وثمن الخبزتين (<span class="num">20</span>) باستعمال مربعات الوحدات وأعمدة العشرات.</li>
+                  <li>نقل العددين إلى جدول المراتب (الوحدات تحت الوحدات، العشرات تحت العشرات) وإنجاز العملية عموديا: <span class="num">65 + 20 = 85</span>.</li>
+                </ul>
+              </li>
+              <li><b>ب. النشاط الثاني: جمع ثلاثة أعداد (10 د)</b>
+                <ul>
+                  <li>عرض الوضعية: في حصة الرياضة جمع فريق الشجعان <span class="num">12</span> نقطة في اللعبة الأولى، و<span class="num">15</span> نقطة في اللعبة الثانية، ونقطتين في اللعبة الثالثة. احسب مجموع النقاط التي حصل عليها فريق الشجعان.</li>
+                  <li>يطلب الأستاذ من التلاميذ تمثيل العملية عموديا في جدول المراتب (<span class="num">12 + 15 + 2 = 29</span>)، مع لفت الانتباه الدقيق لمكان وضع الرقم <span class="num">2</span> (في عمود الوحدات).</li>
+                </ul>
+              </li>
+              <li><b>ج. الاستنتاج: تعلمت (5 د)</b>
+                <ul>
+                  <li>استدراج المتعلمين لصياغة القاعدة: عند إجراء عملية الجمع عموديا، أرتب الوحدات تحت الوحدات والعشرات تحت العشرات (والمئات تحت المئات) ثم أجمع بدءا من الوحدات.</li>
+                </ul>
+              </li>
+            </ul>
+            <div class="note"><b>استراتيجية:</b> لعب الأدوار (المتجر الصغير) — تلميذان يمثلان دور خالد والبقال باستعمال النقود الرمزية لتقريب المفهوم من الواقع + المناولة اليدوية + فكر – زاوج – شارك (يفكر كل تلميذ في ترتيب الأعداد الثلاثة، يناقش زميله حول مكان الرقم <span class="num">2</span>، ثم يشاركان الحل). <b>التقويم:</b> يفهم التعليمة وينجز، يرتب الأرقام حسب مراتبها بشكل سليم، يتوصل إلى معارف جديدة (آلية الجمع العمودي).</div>
+          </article>
+
+          <article class="stage">
+            <div class="stage-head">
+              <span class="dur">15 د</span>
+              <h4>مرحلة التطبيق: أنجز</h4>
+              <span class="tag tag--f">تكويني</span>
+            </div>
+            <ul>
+              <li>ينجز التلاميذ العمليات المقترحة في فقرة أنجز على الكراس أو اللوحة المغلفة (جدول المراتب):
+                <ul>
+                  <li>جمع عددين: <span class="num">25 + 14</span> / <span class="num">43 + 26</span></li>
+                  <li>جمع ثلاثة أعداد: <span class="num">52 + 3 + 24</span> / <span class="num">37 + 50 + 2</span></li>
+                </ul>
+              </li>
+              <li>يتجول الأستاذ بين الصفوف لمراقبة الترتيب العمودي (خاصة الأعداد ذات الرقم الواحد مثل <span class="num">3</span> و <span class="num">2</span>).</li>
+              <li>التصحيح الجماعي على السبورة مع شرح المتعلمين لطريقة عملهم، ثم التصحيح الفردي.</li>
+            </ul>
+            <div class="note"><b>استراتيجية:</b> المعلم الصغير (يصعد تلميذ للسبورة لحل عملية ويشرح لزملائه خطوات الترتيب والجمع بصوت مسموع). <b>التقويم:</b> ينجز عمليات الجمع العمودي لعددين أو ثلاثة أعداد ويصحح أخطاءه.</div>
+          </article>
+
+          <article class="stage">
+            <div class="stage-head">
+              <span class="dur">10 د</span>
+              <h4>مرحلة الاستثمار: أتمرن</h4>
+              <span class="tag tag--s">تحصيلي</span>
+            </div>
+            <ul>
+              <li>إنجاز نشاط فردي مختار من دفتر الأنشطة (أو ورقة عمل مصغرة تتضمن عمليتين أفقيتين يطلب وضعهما عموديا وحسابهما).</li>
+              <li>معالجة فورية للمتعثرين الذين أخطؤوا في ترتيب الوحدات تحت الوحدات.</li>
+              <li>الإشارة إلى تخصيص الحصة الثانية لمزيد من أنشطة الدعم والمعالجة.</li>
+            </ul>
+            <div class="note"><b>استراتيجية:</b> إشارة المرور (يرفع التلميذ البطاقة الخضراء عند الإنجاز والفهم التام، الصفراء عند الحاجة لمراجعة، والحمراء عند وجود صعوبة). <b>التقويم:</b> ينجز فرديا ثم يصحح ويتحقق من اكتساب آلية الجمع دون احتفاظ.</div>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>🖍️ مخطط تنظيم السبورة</h3>
+        <div class="board">
+          <div class="board-col">
+            <h5>اليمين</h5>
+            <p>التاريخ، المادة، الميدان، العنوان (الجمع دون احتفاظ)، وتمارين وضعية الانطلاق (التفكيك).</p>
+          </div>
+          <div class="board-col">
+            <h5>الوسط</h5>
+            <p>جدول المراتب الكبير (وحدات / عشرات) مخصص لعرض النشاط الأول (<span class="num">65 + 20</span>) والنشاط الثاني (<span class="num">12 + 15 + 2</span>) باستعمال مربعات الوحدات وأعمدة العشرات المغناطيسية، وأسفله خلاصة "تعلمت" مؤطرة بلون بارز.</p>
+          </div>
+          <div class="board-col">
+            <h5>اليسار</h5>
+            <p>مخصص للتصحيح الجماعي لفقرة "أنجز" وإبراز الأخطاء الشائعة ومعالجتها.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>✨ لمسات احترافية تبهر لجنة الترسيم</h3>
+        <div class="card card--accent">
+          <ul>
+            <li><b>التركيز على العائق الديداكتيكي:</b> أهم نقطة تراقبها لجنة الترسيم في هذا الدرس هي تعامل الأستاذ مع العدد المكون من رقم واحد (مثل الرقم <span class="num">2</span> في <span class="num">12 + 15 + 2</span>). احرص على أن يكتشف التلاميذ بأنفسهم الخطأ لو وضعوا <span class="num">2</span> تحت العشرات، مما يجعل التعلم راسخا ومقنعا.</li>
+            <li><b>الترميز اللوني للمراتب:</b> استخدم اللون الأزرق دائما للوحدات واللون الأحمر للعشرات (في السبورة وفي جدول المراتب المغلف لدى التلاميذ)؛ فهذا يساعد المتعلمين بصريا على الترتيب السليم ويمنع التداخل بين المراتب.</li>
+            <li><b>الانتقال المتدرج (المحسوس ← شبه المحسوس ← المجرد):</b> البدء بالنقود ومربعات الوحدات وأعمدة العشرات (محسوس)، ثم نقلها إلى جدول المراتب (شبه محسوس)، ثم إنجاز العملية العمودية مباشرة (مجرد) يعكس تحكما بيداغوجيا عاليا.</li>
+            <li><b>البيداغوجيا الفارقية:</b> جهز بطاقة تحدي إضافية للتلاميذ المتفوقين الذين ينهون فقرة "أنجز" مبكرا (مثال: املأ الفراغ بالرقم المناسب في عملية جمع عمودية ناقصة)، بينما تستغل الوقت لمرافقة التلاميذ الذين رفعوا البطاقة الحمراء أو الصفراء.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== LESSON 3 ===================== -->
+  <section class="lesson lesson--art" id="art">
+    <div class="lesson-head">
+      <div class="lesson-num">03</div>
+      <div>
+        <span class="subject">التربية التشكيلية</span>
+        <h2>منظر شتوي — توظيف الخطوط والألوان الباردة وخامة القطن</h2>
+        <span class="sub">فن الرسم والتلوين / فن التصميم — حصة: تأسيس وتجسيد المشروع</span>
+      </div>
+    </div>
+
+    <div class="lesson-body">
+
+      <div class="meta-grid">
+        <div class="meta"><span class="k">المستوى</span><span class="v">السنة الثانية ابتدائي</span></div>
+        <div class="meta"><span class="k">المادة / الميدان</span><span class="v">تربية تشكيلية / فن الرسم والتلوين — فن التصميم</span></div>
+        <div class="meta"><span class="k">الموضوع</span><span class="v">منظر شتوي (توظيف الخطوط والألوان الباردة وخامة القطن)</span></div>
+        <div class="meta"><span class="k">الحصة</span><span class="v">تأسيس وتجسيد المشروع</span></div>
+        <div class="meta"><span class="k">المدة الزمنية</span><span class="v">60 دقيقة (ساعة واحدة)</span></div>
+        <div class="meta"><span class="k">الكفاءة الختامية</span><span class="v">ينجز أعمالا تشكيلية مستوحاة من محيطه الطبيعي بتوظيف تقنيات الرسم والتلوين والتلصيق.</span></div>
+      </div>
+
+      <div class="block">
+        <h3>🎯 الأهداف التعلمية</h3>
+        <ul class="goals">
+          <li>أن يميز المتعلم الألوان الباردة (الأزرق، البنفسجي، الأخضر، الرمادي) ويوظفها في مشهد شتوي.</li>
+          <li>أن يستخدم الخطوط المناسبة (مائلة ومتقطعة للمطر، منحنية للسحب).</li>
+          <li>أن يدمج خامة القطن بالغراء لتجسيد الثلج مع الحفاظ على نظافة عمله ومكانه.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h3>🧰 الوسائل البيداغوجية</h3>
+        <div class="pills">
+          <span>كراس الرسم</span>
+          <span>قلم رصاص</span>
+          <span>أقلام ملونة (خشبية أو شمعية)</span>
+          <span>قطن طبي</span>
+          <span>غراء</span>
+          <span>صور لمناظر شتوية</span>
+          <span>بطاقات ألوان (دافئة وباردة)</span>
+          <span>صندوق حسي (وشاح صوفي، قطعة قطن)</span>
+          <span>أشرطة لاصقة للعرض</span>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>🧭 مراحل الدرس</h3>
+        <div class="timeline">
+
+          <article class="stage">
+            <div class="stage-head">
+              <span class="dur">7 د</span>
+              <h4>مرحلة الانطلاق</h4>
+              <span class="tag tag--d">تشخيصي</span>
+            </div>
+            <ul>
+              <li>يضع الأستاذ في صندوق مغلق (قطعة قطن ناعمة، قفازا صوفيا، وصورة لمظلة). يلمس تلميذان الأشياء دون رؤيتها ويصفانها للزملاء.</li>
+              <li>يعرض الأستاذ صورا لمناظر شتوية ويسأل: عن أي فصل نتحدث؟ بماذا نشعر في هذا الفصل؟ ما هي الألوان التي تسيطر على السماء والطبيعة شتاء؟</li>
+              <li>استنتاج عنوان المشروع: رسم وتصميم منظر شتوي.</li>
+            </ul>
+            <div class="note"><b>استراتيجية:</b> صندوق الحواس + العصف الذهني (لإثارة الفضول وربط الحصة بالتجربة الحسية للطفل). <b>التقويم:</b> يلاحظ، يعبر شفهيا، ويكتشف موضوع الدرس ومظاهر فصل الشتاء.</div>
+          </article>
+
+          <article class="stage">
+            <div class="stage-head">
+              <span class="dur">13 د</span>
+              <h4>مرحلة البناء والاستكشاف</h4>
+              <span class="tag tag--f">تكويني</span>
+            </div>
+            <ul>
+              <li><b>أ. اكتشاف الألوان الباردة (6 د):</b> يوزع الأستاذ بطاقات ملونة عشوائية (أحمر، أصفر، أزرق، رمادي، بنفسجي، برتقالي، أخضر) ويطلب تصنيفها في خانتين على السبورة: ألوان تشعرنا بالدفء، وألوان تشعرنا بالبرد (الألوان الباردة).</li>
+              <li><b>ب. هندسة الخطوط (4 د):</b> يتدرب التلاميذ في الهواء ثم على الألواح على رسم:
+                <ul>
+                  <li>خطوط منحنية (للسحب والثلوج المتراكمة).</li>
+                  <li>خطوط مائلة ومتقطعة (لقطرات المطر).</li>
+                  <li>خطوط منكسرة أو متشعبة (لأغصان الأشجار العارية).</li>
+                </ul>
+              </li>
+              <li><b>ج. التعرف على الخامة (3 د):</b> شرح كيفية تكوير قطع صغيرة من القطن وإلصاقها بلمسة خفيفة من الغراء لتمثيل الثلج.</li>
+            </ul>
+            <div class="note"><b>استراتيجية:</b> فرز البطاقات السريع (لتمييز الألوان الباردة عن الدافئة بشكل تفاعلي) + الرسم في الهواء والألواح (لتهيئة اليد حركيا قبل الرسم على الكراس). <b>التقويم:</b> يميز الألوان الباردة بدقة، يرسم الخطوط المائلة والمنحنية بشكل سليم.</div>
+          </article>
+
+          <article class="stage">
+            <div class="stage-head">
+              <span class="dur">28 د</span>
+              <h4>مرحلة الإنجاز والتجسيد</h4>
+              <span class="tag tag--f">تكويني</span>
+            </div>
+            <ul>
+              <li>التذكير بـ "ميثاق الفنان النظيف" (استعمال الغراء بحذر، عدم رمي بقايا القطن على الأرض).</li>
+              <li>ينجز التلاميذ على كراساتهم مشهدا شتويا متكاملا وفق خطوات متدرجة:
+                <ul>
+                  <li>التخطيط الأولي بقلم الرصاص (منزل، شجرة عارية، سحب، رجل ثلج) — 8 د.</li>
+                  <li>التلوين بالتركيز على تدرجات الألوان الباردة — 12 د.</li>
+                  <li>التزيين بإلصاق كريات القطن على السحب أو فوق سطح المنزل والأرضية — 8 د.</li>
+                </ul>
+              </li>
+              <li>يتجول الأستاذ بين الصفوف للتوجيه الفني، تشجيع المبادرات، ومراقبة التوظيف السليم للألوان والغراء.</li>
+            </ul>
+            <div class="note"><b>استراتيجية:</b> التشارك المنظم للخامات + إشارة المرور (يضع التلميذ بطاقة صفراء على زاوية طاولته إذا احتاج مساعدة الأستاذ في الرسم أو الغراء دون إثارة الفوضى). <b>التقويم:</b> يرسم مشهدا شتويا متناسقا، يوظف الألوان الباردة وخامة القطن بنظافة وإتقان.</div>
+          </article>
+
+          <article class="stage">
+            <div class="stage-head">
+              <span class="dur">12 د</span>
+              <h4>مرحلة الاستثمار والتقييم</h4>
+              <span class="tag tag--s">تحصيلي</span>
+            </div>
+            <ul>
+              <li>تنظيف الطاولات وجمع الأدوات (دقيقتان).</li>
+              <li>يضع كل تلميذ لوحته مفتوحة على طاولته (أو تعلق مجموعة من اللوحات على حبل العرض في القسم).</li>
+              <li>يتجول التلاميذ في صفوف منظمة لمشاهدة إبداعات زملائهم.</li>
+              <li>يختار الأستاذ 3 تلاميذ ليقدم كل واحد منهم تعليقا إيجابيا حول لوحة زميل له (ما أعجبه في الألوان أو توزيع القطن).</li>
+              <li>تثمين جهود الجميع وتوزيع نجوم أو أختام تشجيعية (وسام الفنان المبدع).</li>
+            </ul>
+            <div class="note"><b>استراتيجية:</b> جولة في المعرض (المتحف الصغير) لإشراك جميع المتعلمين وتنمية الذوق الفني والاحترام المتبادل. <b>التقويم:</b> يبدي رأيه الفني بلباقة، يحترم إنجازات زملائه ويعتز بعمله.</div>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>🖍️ مخطط تنظيم السبورة والفضاء</h3>
+        <div class="board">
+          <div class="board-col">
+            <h5>اليمين</h5>
+            <p>التاريخ، المادة، الموضوع (منظر شتوي)، وميثاق الفنان النظيف (3 أيقونات بسيطة: نظافة اليدين، الاقتصاد في الغراء، ترتيب الأدوات).</p>
+          </div>
+          <div class="board-col">
+            <h5>الوسط</h5>
+            <p>جدول تصنيف الألوان (الألوان الباردة بارزة بوضوح) + نماذج مكبرة للخطوط المستهدفة (خط منحني للسحاب، خط مائل للمطر).</p>
+          </div>
+          <div class="board-col">
+            <h5>اليسار</h5>
+            <p>مخصص لعرض الصور المرجعية للشتاء، وحبل أو مساحة لتعليق نماذج من أعمال التلاميذ في نهاية الحصة.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>✨ لمسات احترافية تبهر لجنة الترسيم</h3>
+        <div class="card card--accent">
+          <ul>
+            <li><b>إدارة الخامات دون فوضى:</b> جهز مسبقا لكل طاولة ثنائية علبة صغيرة (أو طبقا ورقيا) تحتوي على كمية مناسبة من القطن وكمية محدودة من الغراء؛ هذه الخطوة التنظيمية تختصر الوقت وتمنع الفوضى وتنال إعجاب اللجنة فورا.</li>
+            <li><b>تجنب النمطية في الرسم:</b> لا ترسم لوحة كاملة على السبورة وتطلب من التلاميذ نسخها حرفيا (لأن ذلك يقتل الإبداع). اكتف برسم العناصر منفصلة (كيف نرسم سحابة، كيف نرسم شجرة عارية) واترك لكل طفل حرية تكوين مشهده الخاص.</li>
+            <li><b>توظيف البيداغوجيا الفارقية:</b> التلاميذ السريعون الذين ينهون التلوين والتلصيق مبكرا، اطلب منهم إضافة تفاصيل دقيقة (مثل وشاح ملون لرجل الثلج أو دخان متصاعد من مدخنة المنزل بخطوط حلزونية)، بينما تساعد التلاميذ المتعثرين في تخطيط المشهد.</li>
+            <li><b>الربط بين المواد (التكامل المعرفي):</b> في ختام الحصة، اربط اللوحة بقيمة إنسانية (التضامن مع المحتاجين في برد الشتاء) أو بجملة قصيرة يكتبها التلميذ أسفل لوحته (مثال: ما أجمل فصل الشتاء!).</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <b>خطط الدروس — السنة الثانية ابتدائي</b> · المقطع التعلمي 03: الحي والقرية
+</footer>
+
+</body>
+</html>
